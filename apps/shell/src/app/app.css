@@ -1,0 +1,25 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+.brand {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+nav {
+  display: flex;
+  gap: 1rem;
+}
+nav a {
+  text-decoration: none;
+  color: #334155;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+}
+nav a.active {
+  background: #eff6ff;
+  color: #1d4ed8;
+}

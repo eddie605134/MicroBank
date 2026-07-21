@@ -1,0 +1,25 @@
+{
+  "name": "microbank",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.8.0",
+  "scripts": {
+    "dev": "concurrently -k -n bff,accounts,transfers,admin,shell -c blue,green,yellow,magenta,cyan \"pnpm --filter @microbank/bff dev\" \"pnpm --filter mfe-accounts start\" \"pnpm --filter mfe-transfers start\" \"pnpm --filter mfe-admin start\" \"pnpm --filter shell start\"",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prettier": "^3.5.3",
+    "typescript": "~6.0.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "@parcel/watcher",
+      "lmdb",
+      "msgpackr-extract"
+    ]
+  }
+}
