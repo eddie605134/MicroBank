@@ -1,0 +1,51 @@
+# Simulates four independently deployed origins + the BFF.
+#
+#   pnpm build                 # produce dist/ for all four frontends
+#   docker compose up -d       # shell :8090, remotes :8081-8083, bff :3001
+#
+# The shell image is NOT rebuilt to pick up a new remote: each remote is its
+# own origin, and the shell reads deploy/federation.manifest.docker.json at
+# runtime (mounted over the baked manifest below). Rebuild one remote, refresh
+# the browser, and the shell loads the new version — that's the whole point.
+services:
+  bff:
+    build:
+      context: .
+      dockerfile: apps/bff/Dockerfile
+    ports:
+      - '3001:3001'
+
+  shell:
+    image: nginx:1.27-alpine
+    ports:
+      - '8090:80'
+    volumes:
+      - ./apps/shell/dist/shell/browser:/usr/share/nginx/html:ro
+      - ./deploy/nginx-shell.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/federation.manifest.docker.json:/usr/share/nginx/html/federation.manifest.json:ro
+    depends_on:
+      - bff
+
+  mfe-accounts:
+    image: nginx:1.27-alpine
+    ports:
+      - '8081:80'
+    volumes:
+      - ./apps/mfe-accounts/dist/mfe-accounts/browser:/usr/share/nginx/html:ro
+      - ./deploy/nginx-remote.conf:/etc/nginx/conf.d/default.conf:ro
+
+  mfe-transfers:
+    image: nginx:1.27-alpine
+    ports:
+      - '8082:80'
+    volumes:
+      - ./apps/mfe-transfers/dist/mfe-transfers/browser:/usr/share/nginx/html:ro
+      - ./deploy/nginx-remote.conf:/etc/nginx/conf.d/default.conf:ro
+
+  mfe-admin:
+    image: nginx:1.27-alpine
+    ports:
+      - '8083:80'
+    volumes:
+      - ./apps/mfe-admin/dist/mfe-admin/browser:/usr/share/nginx/html:ro
+      - ./deploy/nginx-remote.conf:/etc/nginx/conf.d/default.conf:ro

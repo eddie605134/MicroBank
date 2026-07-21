@@ -4,6 +4,34 @@
 
 ---
 
+## 2026-07-21 — #8 階段 8：降級演練 + docker-compose 四源獨立部署
+
+### 完成事項
+
+- Shell 降級元件改用 `mb-error-card`（design system 一致性）
+- `docker-compose.yml`：4 個 nginx 獨立源（shell :8090、remotes :8081-8083）+ BFF 容器 :3001（multi-stage Dockerfile，monorepo context）
+- Runtime manifest 覆蓋：`deploy/federation.manifest.docker.json` mount 蓋掉 build 產物內的 manifest——同一份 shell build 不改一行就指向 docker 源，證明「執行期讀 manifest」的價值
+- Remote nginx 設 `Access-Control-Allow-Origin: *`（shell 跨源 fetch remoteEntry.json 與 chunks）
+- **獨立部署演練 ✅**：改 mfe-transfers 文案 → 只重建/重啟 mfe-transfers → shell 容器 StartedAt 與 dist mtime 皆未變 → 重新整理即見新版
+- **降級演練 ✅**：`docker stop mfe-admin` → /admin 顯示錯誤卡片與重試，accounts / transfers 完全不受影響
+- 全 workspace 33 測試綠
+
+### 關鍵決策與理由
+
+- Shell 對外 port 用 8090：8080 已被本機其他服務佔用（同 3000 的教訓——demo 不搶常用 port）。
+- 前端靜態檔用 bind mount 而非 build 進 image：demo 迭代快；注意 `ng build` 會重建 dist 目錄，需 `docker compose restart <svc>` 讓 nginx 重新解析 mount（寫進 README 部署腳本）。
+- E2E 發現的邊界：staff 登入時 /accounts、/transfers 是空清單（staff 無客戶帳戶），remote 仍正常掛載——屬預期行為。
+
+### 未解問題
+
+- 無。
+
+### 下一步
+
+- 階段 9：README（英文、含架構圖與演示腳本）+ 收尾。
+
+---
+
 ## 2026-07-21 — #7 階段 7：mfe-admin 行員後台 + 權限守衛驗證
 
 ### 完成事項

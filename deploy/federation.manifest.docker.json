@@ -1,0 +1,5 @@
+{
+  "mfe-accounts": "http://localhost:8081/remoteEntry.json",
+  "mfe-transfers": "http://localhost:8082/remoteEntry.json",
+  "mfe-admin": "http://localhost:8083/remoteEntry.json"
+}
