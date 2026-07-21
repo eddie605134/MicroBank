@@ -29,5 +29,5 @@ description: Use when 修改任何 federation 設定、新增/調整 remote、�
 
 ## 本機多 port 配置
 
-shell 4200 / mfe-accounts 4201 / mfe-transfers 4202 / mfe-admin 4203 / bff 3000。
+shell 4200 / mfe-accounts 4201 / mfe-transfers 4202 / mfe-admin 4203 / bff 3001。
 remote 先起、shell 後起；只重啟某個 remote 時 shell 不用重建，重新整理即載到新版。

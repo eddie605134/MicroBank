@@ -4,6 +4,34 @@
 
 ---
 
+## 2026-07-21 — #3 階段 3：shared contracts + Fastify BFF + mock 資料層 + auth
+
+### 完成事項
+
+- `packages/shared`（`@microbank/shared`）：zod 契約單一來源（common/auth/accounts/transfers/admin + 統一錯誤格式）、in-memory auth 狀態（signals）、跨 remote 事件匯流排（signals，階段 6 使用）；tsc 編譯到 dist、subpath exports（`/contracts`、`/auth`、`/events`）
+- `apps/bff`（Fastify 5 + TS strict）：`/auth/login`（帳密 + 模擬 OTP `000000`）、`/auth/refresh`、`/accounts`、`/accounts/:id/transactions`（分頁 + 日期/類別/關鍵字篩選）、`/transfers` 兩段式 OTP 流程、`/payees` CRUD、`/admin/*`（staff-only：客戶列表/詳情/鎖定/重置 OTP/稽核紀錄）
+- Mock 資料層：mulberry32 固定 seed=42 + 固定時間錨點（2026-07-01），3 客戶 × 3 帳戶 × 55-70 筆交易，台灣在地商家名稱；完全可重現
+- 測試：shared 6 + bff 16 全綠；curl 冒煙驗證（登入、取帳戶、統一錯誤格式、篩選、403）
+
+### 關鍵決策與理由
+
+- **BFF port 3000 → 3001**：本機 3000 已被其他服務佔用（EADDRINUSE）；demo 專案不該跟開發者常用 port 打架。
+- **事件匯流排選 signals 而非 CustomEvent**：`@microbank/shared` 經 federation singleton 共享，模組層級 signal 天然就是全 remote 同一份，有型別、且與 zoneless/OnPush 變更偵測直接整合；代價是僅限共享此模組的 Angular remotes（本專案成立）。若未來要混不同框架的 remote，才需要換 `window` CustomEvent。
+- **JWT 只存 memory**（shared auth-store）：localStorage 可被 XSS 讀走；memory-only 的代價是重新整理要重登，銀行情境可接受。
+- Seed 用固定時間錨點而非 `Date.now()`：資料不隨執行日期漂移，測試斷言與 demo 截圖穩定。
+- refresh token 標記 `type: 'refresh'`，`authenticate` 拒收 refresh token 當 access token 用。
+
+### 未解問題
+
+- BFF 尚無 rate limit / helmet 等（demo 範圍外，README 免責聲明會提）。
+- 首次冒煙測試誤殺了使用者佔用 3000 的既有 process——已在對話中告知。
+
+### 下一步
+
+- 階段 4：`packages/ui` design system（Tailwind preset + mb-* 基礎元件）。
+
+---
+
 ## 2026-07-21 — #2 階段 2：monorepo 骨架 + federation 打通
 
 ### 完成事項

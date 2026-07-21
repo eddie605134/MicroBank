@@ -16,7 +16,7 @@ apps/
   mfe-accounts/    # Remote：帳戶總覽 (4201)
   mfe-transfers/   # Remote：轉帳中心 (4202)
   mfe-admin/       # Remote：行員後台 (4203)
-  bff/             # Fastify BFF + in-memory mock core banking (3000)
+  bff/             # Fastify BFF + in-memory mock core banking (3001)
 packages/
   ui/              # design system（mb-* 元件）
   shared/          # zod contracts、auth 狀態、跨 remote 事件匯流排

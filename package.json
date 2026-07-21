@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "pnpm@10.8.0",
   "scripts": {
-    "dev": "concurrently -k -n bff,accounts,transfers,admin,shell -c blue,green,yellow,magenta,cyan \"pnpm --filter @microbank/bff dev\" \"pnpm --filter mfe-accounts start\" \"pnpm --filter mfe-transfers start\" \"pnpm --filter mfe-admin start\" \"pnpm --filter shell start\"",
+    "dev": "pnpm --filter @microbank/shared build && concurrently -k -n bff,accounts,transfers,admin,shell -c blue,green,yellow,magenta,cyan \"pnpm --filter @microbank/bff dev\" \"pnpm --filter mfe-accounts start\" \"pnpm --filter mfe-transfers start\" \"pnpm --filter mfe-admin start\" \"pnpm --filter shell start\"",
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "lint": "pnpm -r lint"
