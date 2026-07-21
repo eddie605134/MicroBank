@@ -1,10 +1,18 @@
 <header class="topbar">
   <span class="brand">MicroBank</span>
-  <nav>
-    <a routerLink="/accounts" routerLinkActive="active">帳戶總覽</a>
-    <a routerLink="/transfers" routerLinkActive="active">轉帳中心</a>
-    <a routerLink="/admin" routerLinkActive="active">行員後台</a>
-  </nav>
+  @if (auth.isAuthenticated()) {
+    <nav>
+      <a routerLink="/accounts" routerLinkActive="active">帳戶總覽</a>
+      <a routerLink="/transfers" routerLinkActive="active">轉帳中心</a>
+      @if (auth.isStaff()) {
+        <a routerLink="/admin" routerLinkActive="active">行員後台</a>
+      }
+    </nav>
+    <div class="user-area">
+      <span class="user-name">{{ auth.user()?.displayName }}</span>
+      <button type="button" class="logout" (click)="onLogout()">登出</button>
+    </div>
+  }
 </header>
 <main>
   <router-outlet />

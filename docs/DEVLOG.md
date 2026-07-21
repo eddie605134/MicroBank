@@ -4,6 +4,33 @@
 
 ---
 
+## 2026-07-21 — #5 階段 5：shell 登入/guards + shared API client + mfe-accounts
+
+### 完成事項
+
+- `@microbank/shared/api`：fetch-based API client（singleton 共享）——統一 base URL、自動帶 Bearer、統一錯誤解析（`ApiClientError`）、401 → refresh → 重試一次
+- Shell：登入頁（帳密 + 模擬 OTP 響應式表單、欄位/伺服器錯誤顯示、demo 帳號提示）、`authGuard`（canMatch → /login）、`staffGuard`（/admin 限 staff）、topbar（使用者名稱、登出、admin 連結僅 staff 可見）
+- mfe-accounts 完整功能：三帳戶卡片（型別 badge、餘額、鎖定標示、選取切換）、交易明細表（分頁 10 筆/頁、日期範圍、類別、關鍵字篩選）、單筆交易詳情 drawer、幣別格式化（TWD/USD）
+- 跨 remote 事件的接收端先接好：`transfer:completed` → 重載帳戶與交易（發送端在階段 6）
+- `mb-table` 增加 `clickableRows`/`rowClick`
+- 驗收：Playwright（系統 Chrome）12 項 E2E 全過；全 workspace 33 測試綠
+
+### 關鍵決策與理由
+
+- **API client 用 fetch 而非 HttpClient**：放在 shared singleton，shell 與所有 remotes 免各自接 interceptor，行為天然一致；代價是不進 Angular DI/測試攔截生態，demo 規模可接受。
+- **JWT memory-only 的可見後果**：整頁重新整理即登出（直接輸入 /admin URL 一律回 /login）；這是刻意的安全取捨，README 會說明。
+- 交易面板用 `computed` snapshot + `effect` 觸發載入；切換帳戶時先重置頁碼避免多餘 fetch。
+
+### 未解問題
+
+- E2E 腳本目前放 scratchpad（驗收工具，不進 repo）；若要進 repo 需加 playwright devDep 與 CI，留待收尾評估。
+
+### 下一步
+
+- 階段 6：mfe-transfers（多步驟轉帳表單 + 約定帳號 CRUD + 發送 `transfer:completed` 事件），並驗證跨 remote 事件在 federation singleton 下實際生效。
+
+---
+
 ## 2026-07-21 — #4 階段 4：packages/ui design system + Tailwind 接線
 
 ### 完成事項

@@ -44,7 +44,7 @@ export class MbCellDef {
             </tr>
           } @else {
             @for (row of rows(); track trackKey() ? row[trackKey()!] : $index) {
-              <tr>
+              <tr [class.mb-table-clickable]="clickableRows()" (click)="clickableRows() && rowClick.emit(row)">
                 @for (col of columns(); track col.key) {
                   <td [style.text-align]="col.align ?? 'left'">
                     @if (cellTemplate(col.key); as tpl) {
@@ -91,6 +91,7 @@ export class MbCellDef {
       border-bottom: 1px solid var(--color-mb-border, #e2e8f0);
     }
     tbody tr:hover { background: var(--color-mb-bg, #f8fafc); }
+    tbody tr.mb-table-clickable { cursor: pointer; }
     .mb-table-state { text-align: center; color: var(--color-mb-muted, #64748b); padding: 2rem 0.75rem; }
     .mb-table-pager {
       display: flex;
@@ -125,6 +126,9 @@ export class MbTable {
   readonly totalPages = input(1);
   readonly total = input(0);
   readonly pageChange = output<number>();
+
+  readonly clickableRows = input(false);
+  readonly rowClick = output<Record<string, unknown>>();
 
   private readonly cellDefs = contentChildren(MbCellDef);
   private readonly cellMap = computed(() => {
