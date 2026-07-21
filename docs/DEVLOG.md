@@ -4,6 +4,32 @@
 
 ---
 
+## 2026-07-21 — #4 階段 4：packages/ui design system + Tailwind 接線
+
+### 完成事項
+
+- `packages/ui`：Angular library workspace（ng-packagr build、`ng test` 用 v22 內建 Vitest builder）
+- 元件（全部 `mb-*`、standalone、signals inputs/outputs、OnPush）：`mb-button`（variant/size/loading）、`mb-card`、`mb-badge`、`mb-spinner`、`mb-field`（label/hint/error 包裝）、`mb-table`（泛型欄位 + `mbCell` 自訂 cell template + 分頁）、`mb-drawer`、`mb-confirm-dialog`（支援 requireReason，供行員稽核操作）、`mb-error-card`（降級 + 重試）
+- Design tokens：`packages/ui/theme.css` 用 Tailwind v4 `@theme` 定義（`--color-mb-*`、`--radius-mb*`），四個 app 的 `styles.css` 匯入同一份——Tailwind utilities 與元件內 `var(--color-mb-*)` 共用同一組色票
+- 四個 app 接上 Tailwind 4（`.postcssrc.json` + `@tailwindcss/postcss`）
+- 驗收：ui 5 測試綠；四 app + shared + bff 全部 build/test 綠；federation shared 清單確認含 `@microbank/shared/*` 與 `@microbank/ui`（singleton）
+
+### 關鍵決策與理由
+
+- **ui 以「built library」被消費**（ng-packagr dist），不是 source + tsconfig paths：Angular CLI esbuild 拒絕編譯 app root 之外的 source（`is outside of root` 硬檢查）；每個 app 是獨立 CLI workspace，Nx 式 source 共享行不通。pnpm 拓撲順序保證 ui 先 build。
+- **ui 元件樣式不用 Tailwind utilities**，用 component CSS + design token 變數：dist 裡的 class 不會被 app 的 Tailwind content scan 掃到，utility 會缺；token 變數則由 app 端 Tailwind 從 theme.css 產出，天然共用。
+- `@microbank/ui` 一併經 federation 共享（無狀態但省 payload）；`@microbank/shared` 為 singleton 是硬需求（auth 狀態 + 事件匯流排）。
+
+### 未解問題
+
+- ui watch mode 未接進 `pnpm dev`（改 ui 需重跑）；對 demo 可接受，README 註明。
+
+### 下一步
+
+- 階段 5：mfe-accounts 完整功能（帳戶卡片、交易明細表、詳情 drawer）。
+
+---
+
 ## 2026-07-21 — #3 階段 3：shared contracts + Fastify BFF + mock 資料層 + auth
 
 ### 完成事項

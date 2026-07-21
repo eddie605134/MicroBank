@@ -1,0 +1,30 @@
+/*
+ * MicroBank design tokens — single source for every app (shell + remotes).
+ * Consumed by Tailwind v4 via `@import "@microbank/ui/theme.css"` in each
+ * app's styles.css. Tailwind emits these as :root custom properties, so the
+ * mb-* components (which use var(--color-mb-*) directly) and Tailwind
+ * utilities (bg-mb-primary, text-mb-ink, …) share the exact same palette.
+ */
+@theme {
+  /* brand */
+  --color-mb-primary: oklch(0.55 0.17 255);
+  --color-mb-primary-strong: oklch(0.47 0.19 255);
+  --color-mb-primary-soft: oklch(0.95 0.03 255);
+
+  /* surfaces & text */
+  --color-mb-bg: oklch(0.985 0.003 250);
+  --color-mb-surface: oklch(1 0 0);
+  --color-mb-border: oklch(0.91 0.01 250);
+  --color-mb-ink: oklch(0.28 0.02 260);
+  --color-mb-muted: oklch(0.55 0.02 260);
+
+  /* semantic */
+  --color-mb-success: oklch(0.62 0.15 155);
+  --color-mb-warning: oklch(0.75 0.15 80);
+  --color-mb-danger: oklch(0.58 0.2 25);
+  --color-mb-danger-soft: oklch(0.96 0.02 25);
+
+  /* shape */
+  --radius-mb: 0.5rem;
+  --radius-mb-lg: 0.75rem;
+}
