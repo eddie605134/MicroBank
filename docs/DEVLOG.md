@@ -4,6 +4,31 @@
 
 ---
 
+## 2026-07-21 — #7 階段 7：mfe-admin 行員後台 + 權限守衛驗證
+
+### 完成事項
+
+- 客戶列表：分頁、姓名/Email/客戶編號搜尋、狀態 badge
+- 客戶詳情 drawer：基本資料、各帳戶狀態、最近登入紀錄（裝置/IP/成敗）
+- 操作（皆需 `mb-confirm-dialog` 二次確認 + **必填原因**）：鎖定/解鎖帳戶、重置模擬 OTP；成功後寫入 BFF 稽核紀錄
+- 稽核紀錄頁：時間/操作人/操作/對象/原因，分頁
+- 驗收（Playwright 12 項全過）：staff 才看得到 admin；鎖定後客戶登入被擋（`ACCOUNT_LOCKED`）、解鎖後恢復；稽核紀錄完整含操作人與原因；無原因時確認鈕停用
+
+### 關鍵決策與理由
+
+- 鎖定客戶會連動鎖定其所有帳戶（BFF 端 `setCustomerLock`），登入與轉帳雙雙被擋——狀態單一來源在 BFF，前端只呈現。
+- 操作原因必填由 UI（confirm dialog `requireReason`）與 contracts（`LockCustomerSchema.reason min(1)`）雙層強制。
+
+### 未解問題
+
+- 無。
+
+### 下一步
+
+- 階段 8：降級處理演練 + docker-compose 模擬四個獨立部署源 + 獨立部署驗證（只重建 mfe-transfers）。
+
+---
+
 ## 2026-07-21 — #6 階段 6：mfe-transfers + 跨 remote 事件
 
 ### 完成事項
