@@ -41,7 +41,7 @@ export function buildApp(opts: { logger?: boolean } = {}): FastifyInstance {
       : false,
   });
 
-  app.register(cors, { origin: true });
+  app.register(cors, { origin: true, methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'] });
   app.register(jwt, { secret: process.env['JWT_SECRET'] ?? 'microbank-demo-only-secret' });
 
   app.decorate('store', new Store());

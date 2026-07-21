@@ -4,6 +4,31 @@
 
 ---
 
+## 2026-07-21 — #6 階段 6：mfe-transfers + 跨 remote 事件
+
+### 完成事項
+
+- 轉帳精靈五步驟（響應式表單、每步驟驗證）：選來源帳戶（僅可轉的活存）→ 對象/金額/備註（餘額上限檢查）→ 確認摘要 → 模擬 OTP（畫面顯示 otpHint、錯誤碼重輸）→ 結果頁（新餘額 + 再轉一筆）
+- 約定帳號管理：列表、新增/編輯（表單驗證）、刪除（mb-confirm-dialog 二次確認）
+- **跨 remote 事件實證**：轉帳完成 `emitEvent('transfer:completed')` → 不重新整理切到 /accounts，餘額與交易明細已更新——證明 `@microbank/shared` 經 federation singleton 共享後，模組層級 signal 就是同一份實例
+- 驗收：Playwright 11 項 E2E 全過；全 workspace 33 測試綠
+
+### 關鍵決策與理由
+
+- **修 BFF CORS**：`@fastify/cors` 預設 methods 只有 GET/HEAD/POST，PUT/DELETE 的 preflight 被擋（vitest 用 inject 不走 CORS 所以測試沒抓到）——瀏覽器 E2E 抓到的典型盲區，記入教訓：跨源行為必須用真瀏覽器驗。
+- OTP 在 demo 直接回傳給前端顯示（`otpHint`）：模擬簡訊而不用真的發送通道；README 免責聲明涵蓋。
+- 轉帳來源僅限活存：信用卡在 BFF 端也擋（422），前端過濾 + 後端防禦雙層。
+
+### 未解問題
+
+- 無。
+
+### 下一步
+
+- 階段 7：mfe-admin（客戶列表/詳情、鎖定/解鎖 + 稽核、重置 OTP）+ staff 權限驗證。
+
+---
+
 ## 2026-07-21 — #5 階段 5：shell 登入/guards + shared API client + mfe-accounts
 
 ### 完成事項
