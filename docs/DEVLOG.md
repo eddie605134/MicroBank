@@ -4,6 +4,27 @@
 
 ---
 
+## 2026-07-21 — #9 階段 9：README + 收尾
+
+### 完成事項
+
+- 英文 README：Mermaid 架構圖與 runtime 載入流程、「為什麼微前端」（五家台灣銀行網銀開發的組織現實作為動機 + 誠實的取捨與「何時不該用」）、NF v4 vs Webpack Module Federation 選型、共享依賴策略（singleton 清單 + 版本偏移政策）、跨 remote 通訊選型比較表、獨立部署演示腳本（一步步指令）、AI-Assisted Development Setup、模擬資料免責聲明
+- 總驗收：`pnpm dev` 一鍵啟動（BFF + 四前端）後，12 項階段 5 E2E 全數通過
+
+### 驗收標準對照（規格 → 結果）
+
+- ✅ `pnpm dev` 一鍵啟動、登入後三 remote 可用
+- ✅ 關掉 mfe-admin → 其餘正常、admin 顯示錯誤卡片 + 重試（dev 與 docker 皆演練）
+- ✅ 只重建 mfe-transfers → shell 不動（容器 StartedAt / dist mtime 未變）→ 重新整理見新版
+- ✅ customer 看不到也進不去 /admin（導航隱藏 + canMatch 守衛 + in-app 導向驗證）
+- ✅ 轉帳完成 → 帳戶總覽餘額與明細即時更新（跨 remote 事件，未重新整理）
+- ✅ 錯誤格式請求 → 統一錯誤格式（curl 與 E2E 皆驗）
+- ✅ TypeScript strict、semantic commits 階段化、DEVLOG 與階段一一對應、第一則為 v4 查證結論
+
+### 專案完成。累計：9 commits、33 單元/整合測試、35+ 項瀏覽器 E2E 檢查點。
+
+---
+
 ## 2026-07-21 — #8 階段 8：降級演練 + docker-compose 四源獨立部署
 
 ### 完成事項
